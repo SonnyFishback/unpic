@@ -66,6 +66,38 @@ Deno.test("transformer", async (t) => {
 		);
 	});
 
+	await t.step(
+		"should transform custom-hosted images with explicit fastly provider",
+		() => {
+			const result = transformUrl({
+				url: "https://aprimo.example.com/dam/image.jpg",
+				width: 200,
+				height: 100,
+				provider: "fastly",
+			});
+			assertEqualIgnoringQueryOrder(
+				result!,
+				"https://aprimo.example.com/dam/image.jpg?width=200&height=100",
+			);
+		},
+	);
+
+	await t.step(
+		"should transform custom-hosted images with fastly fallback",
+		() => {
+			const result = transformUrl({
+				url: "https://aprimo.example.com/dam/image.jpg",
+				width: 200,
+				height: 100,
+				fallback: "fastly",
+			});
+			assertEqualIgnoringQueryOrder(
+				result!,
+				"https://aprimo.example.com/dam/image.jpg?width=200&height=100",
+			);
+		},
+	);
+
 	await t.step("should format a remote, no-CDN ipx image", () => {
 		const result = transformUrl({
 			url: "https://placekitten.com/100",
@@ -145,5 +177,12 @@ Deno.test("detection", async (t) => {
 			"/_next/image?url=%2Fprofile.png&w=200&q=75",
 		);
 		assertEquals(cdn, "nextjs");
+	});
+
+	await t.step("should not auto-detect a custom fastly host", () => {
+		const cdn = getProviderForUrl(
+			"https://aprimo.example.com/dam/image.jpg?width=200",
+		);
+		assertEquals(cdn, false);
 	});
 });

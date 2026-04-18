@@ -55,6 +55,7 @@ export type ImageCdn =
 	| "ipx"
 	| "astro"
 	| "netlify"
+	| "fastly"
 	| "imagekit"
 	| "uploadcare"
 	| "supabase"
@@ -74,6 +75,7 @@ export const SupportedProviders: Record<ImageCdn, string> = {
 	contentful: "Contentful",
 	contentstack: "Contentstack",
 	directus: "Directus",
+	fastly: "Fastly Image Optimizer",
 	hygraph: "Hygraph",
 	imageengine: "ImageEngine",
 	imagekit: "ImageKit",
